@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Cumparaturi</title>
+</head>
+<body>
+    <h1>Lista de cumparaturi</h1>
+
+    <ul>
+        {% for item in items %}
+            <li>
+                {% if item.bought %}
+                    <s>{{ item.name }} x{{ item.quantity }}</s> ✅
+                {% else %}
+                    {{ item.name }} x{{ item.quantity }}
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>Lista e goala.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
