@@ -1,12 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Cumparaturi</title>
+    <title>Lista de cumpărături</title>
 </head>
 <body>
-    <h1>Lista de cumparaturi</h1>
+    <h1>🛒 Lista de cumpărături</h1>
+
+    <form method="post" action="{% url 'item_add' %}">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Ce trebuie cumpărat?" required>
+        <input type="number" name="quantity" value="1" min="1">
+        <button type="submit">Adaugă</button>
+    </form>
 
     <ul>
         {% for item in items %}
@@ -16,9 +22,14 @@
                 {% else %}
                     {{ item.name }} x{{ item.quantity }}
                 {% endif %}
+
+                <form method="post" action="{% url 'item_delete' item.pk %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit">🗑️</button>
+                </form>
             </li>
         {% empty %}
-            <li>Lista e goala.</li>
+            <li>Lista e goală.</li>
         {% endfor %}
     </ul>
 </body>
