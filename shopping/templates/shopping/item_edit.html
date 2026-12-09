@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Editează {{ item.name }}</title>
+</head>
+<body>
+    <h1>✏️ Editează produsul</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salvează</button>
+        <a href="{% url 'item_list' %}">Anulează</a>
+    </form>
+</body>
+</html>
