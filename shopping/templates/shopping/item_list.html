@@ -23,6 +23,11 @@
                     {{ item.name }} x{{ item.quantity }}
                 {% endif %}
 
+                <form method="post" action="{% url 'item_toggle' item.pk %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit">{% if item.bought %}↩️{% else %}✅{% endif %}</button>
+                </form>
+
                 <form method="post" action="{% url 'item_delete' item.pk %}" style="display: inline;">
                     {% csrf_token %}
                     <button type="submit">🗑️</button>

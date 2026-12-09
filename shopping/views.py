@@ -23,3 +23,11 @@ def item_delete(request, pk):
     item.delete()
 
     return redirect("item_list")
+
+@require_POST
+def item_toggle(request, pk):
+    item = get_object_or_404(Item, pk=pk)
+    item.bought = not item.bought
+    item.save()
+
+    return redirect("item_list")
